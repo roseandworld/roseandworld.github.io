@@ -56,6 +56,7 @@
   .contact li { display: flex; align-items: center; gap: 7px; color: var(--muted); }
   .contact svg { width: 15px; height: 15px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
   main section { margin-bottom: 44px; scroll-margin-top: 80px; }
+  nav .links a.active { color: var(--accent); font-weight: 600; }
   main p { margin: 0 0 14px; }
   .interests { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .news { list-style: none; padding: 0; margin: 0; }
@@ -165,7 +166,10 @@
   #travel-map { height: 460px; border-radius: 10px; border: 1px solid var(--line); margin-top: 14px; background: var(--surface); }
   @media (max-width: 640px) { #travel-map { height: 340px; } }
   @media (max-width: 760px) {
-    nav .links { display: none; }
+    nav .inner { flex-wrap: wrap; height: auto; row-gap: 0; padding-top: 10px; }
+    nav .links { order: 3; width: 100%; overflow-x: auto; gap: 18px; font-size: 14px; padding: 6px 0 10px; white-space: nowrap; scrollbar-width: none; }
+    nav .links::-webkit-scrollbar { display: none; }
+    :root { --pad-top: 112px; }
     .pub { grid-template-columns: 1fr; }
     .pub > *, .pub > .vtag { grid-column: 1; grid-row: auto; justify-self: start; }
     .vtag { width: auto; padding: 2px 10px; margin-bottom: 6px; }
@@ -177,15 +181,15 @@
 
 <nav>
   <div class="inner">
-    <a class="brand" href="#">Jiawen Zhang</a>
+    <a class="brand" href="index.html">Jiawen Zhang</a>
     <div class="links">
-      <a href="#about">About</a>
-      <a href="#news">News</a>
-      <a href="#publications">Publications</a>
-      <a href="#experience">Experience</a>
-      <a href="#education">Education</a>
-      <a href="#honors">Honors</a>
-      <a href="#life">Life</a>
+      <a href="index.html" class="active" aria-current="page">About</a>
+      <a href="news.html">News</a>
+      <a href="publications.html">Publications</a>
+      <a href="experience.html">Experience</a>
+      <a href="education.html">Education</a>
+      <a href="honors.html">Honors</a>
+      <a href="life.html">Life</a>
     </div>
     <button id="theme" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
   </div>
@@ -255,204 +259,10 @@
         <span>Inverse Problems</span>
       </div>
     </section>
-
-    <section id="news">
-      <h2>News</h2>
-      <ul class="news">
-        <li><time>Dec 2026</time><span><b>Gaze World Model</b> code, model weights and <a href="https://roseandworld.github.io/GazeWorldModel/">project page</a> released; the work was featured by <a href="https://www.unite.ai/a-world-model-to-predict-what-youll-look-at-next/">Unite.AI</a>.</span></li>
-        <li><time>Nov 2026</time><span><b>Gaze World Model</b> preprint released on <a href="https://arxiv.org/abs/2611.31836">arXiv</a>.</span></li>
-        <li><time>Oct 2026</time><span><b>Gaze World Model</b> is now under review.</span></li>
-        <li><time>Oct 2026</time><span><b>ChildAgentEval</b> (co-first author) submitted to EACL 2027.</span></li>
-        <li><time>Oct 2026</time><span>Our survey <b><a href="https://zenodo.org/records/23404586">Native Real-Time Interactive Omni Intelligence</a></b> is released.</span></li>
-        <li><time>May 2026</time><span><b>ChildAgentEval</b> preprint released on <a href="https://arxiv.org/abs/2605.17894">arXiv</a>.</span></li>
-        <li><time>Apr 2026</time><span><b><a href="https://www.sciencedirect.com/science/article/pii/S221359792600039X">Radon–FWI</a></b> for transcranial photoacoustic tomography published in <em>Photoacoustics</em>.</span></li>
-        <li><time>Mar 2026</time><span>Joined the <a href="https://rehg.org/">Rehg Lab</a> at UIUC as a visiting researcher, working with <a href="https://rehg.org/">Prof. Jim Rehg</a>.</span></li>
-        <li><time>Mar 2026</time><span>Started a research internship at PediaMed AI, working on <b>ChildAgentEval</b> with <a href="https://isminoula.github.io/">Prof. Ismini Lourentzou</a> (UIUC).</span></li>
-        <li><time>Dec 2025</time><span>Started a research internship on multimodal large models at Tencent.</span></li>
-        <li><time>2025</time><span>Received the Peking University Social Scholarship.</span></li>
-        <li><time>Sep 2024</time><span>Started my M.S. in Electronic Information at <a href="https://www.pku.edu.cn/">Peking University</a>.</span></li>
-        <li><time>Jun 2024</time><span>Graduated from Lanzhou University with a B.Eng. in Computer Science, where I did research in the <a href="https://uais.lzu.edu.cn/">UAIS Lab</a> (Ubiquitous Awareness and Intelligent Solutions Lab).</span></li>
-        <li><time>2023</time><span>Received the National Scholarship from the Ministry of Education of China.</span></li>
-      </ul>
-    </section>
-
-    <section id="publications">
-      <h2>Publications</h2>
-
-      <div class="pub">
-        <a class="thumb" href="https://roseandworld.github.io/GazeWorldModel/"><img src="images/gwm.jpg" alt="Gaze-shift detection: GWM vs. Gaze-LLE and PaGE baselines" loading="lazy"></a>
-        <div class="body">
-          <div class="title"><a href="https://roseandworld.github.io/GazeWorldModel/">Gaze World Model</a></div>
-          <div class="authors"><span class="me">Jiawen Zhang</span><sup>*</sup>, Houze Yang<sup>*</sup>, <a href="https://www.irohxucao.com/">Xu Cao</a><sup>&dagger;</sup>, <a href="https://shenyifans.github.io/">Yifan Shen</a>, Zhongyi Zhou, Steve Wong, <a href="https://isminoula.github.io/">Ismini Lourentzou</a>, Inki Kim, <a href="https://rehg.org/">James M. Rehg</a><sup>&dagger;</sup></div>
-          <div class="venue"><span class="pill">Under Review</span><span class="vnote">Preprint: <a href="https://arxiv.org/abs/2611.31836">arXiv:2611.31836</a></span></div>
-          <div class="tldr">
-            Treats person-specific gaze in third-person video as world prediction, unifying gaze-point estimation,
-            gaze-shift detection and forecasting of future gaze targets. A latent predictor on a frozen V-JEPA 2.1
-            encoder lifts shift-detection AP from 78.4 to 89.7 over Gaze-LLE, PaGE, SAGE and frontier MLLMs.
-          </div>
-          <div class="links"><a href="https://roseandworld.github.io/GazeWorldModel/">Project Page</a><a href="https://arxiv.org/abs/2611.31836">arXiv</a><a href="https://github.com/roseandworld/GazeWorldModel">Code</a><a href="https://huggingface.co/Cecilia1212/GazeWorldModel">Model</a><a href="https://www.unite.ai/a-world-model-to-predict-what-youll-look-at-next/">Press</a></div>
-        </div>
-      </div>
-
-      <div class="pub">
-        <a class="thumb" href="https://arxiv.org/abs/2605.17894"><img src="images/childagenteval.jpg" alt="Overview of the ChildAgentEval framework" loading="lazy"></a>
-        <div class="body">
-          <div class="title">Evaluating Cognitive Age Alignment in Interactive AI Agents</div>
-          <div class="authors"><span class="me">Jiawen Zhang</span><sup>*</sup>, <a href="https://shenyifans.github.io/">Yifan Shen</a><sup>*</sup>, Jian Xu, Junho Kim, Ismini Lourentzou, <a href="https://www.irohxucao.com/">Xu Cao</a>, Meihuan Huang</div>
-          <div class="venue"><span class="vname">EACL 2027</span><span class="pill">Under Review</span><span class="vnote">Preprint: <a href="https://arxiv.org/abs/2605.17894">arXiv:2605.17894</a></span></div>
-          <div class="tldr">
-            ChildAgentEval: a WISC-inspired interactive web benchmark measuring whether multimodal LLM agents
-            behave like children of a given age, with skill-guided distillation of developmental markers into agent constraints.
-          </div>
-          <div class="links"><a href="https://arxiv.org/abs/2605.17894">arXiv</a></div>
-        </div>
-      </div>
-
-      <div class="pub">
-        <a class="thumb" href="https://zenodo.org/records/23404586"><img src="images/omni.jpg" alt="Overview of the Native Interactive Omni Intelligence framework" loading="lazy"></a>
-        <div class="body">
-          <div class="title">Native Real-Time Interactive Omni Intelligence: A Unified Framework</div>
-          <div class="authors"><a href="https://shenyifans.github.io/">Yifan Shen</a>, Zhuoqing Zhong, Xinzhuo Li, Jiateng Liu, Bingxuan Li, Wei Cao, Pei Tian, Lin Zhu, Jian Xu, Zewei Chen, Tianjiao Yu, Haichao Zhang, <span class="me">Jiawen Zhang</span>, Yuner Zhang, Brian Nlong Zhao, Sen Fang, Nan Huang, Bowen Fang, Chen Fang, Boyi Li, Onkar Susladkar, <a href="https://houzey2.github.io/">Frank Yang</a>, Yuanzhe Liu, Jingyuan Zhu, Cheng Qian, Yijiang Li, Xinyang Han, Yuan Shen, Xiang Li, Bolin Lai, <a href="https://www.irohxucao.com/">Xu Cao</a>, Chengde Wan, Yiwen Song, Yue Guo, Heng Ji, Xuan Di, Yiwei Wang, Yaoyao Liu, Dimitris N. Metaxas, Yun Fu, James M. Rehg, Chengxiang Zhai, Ismini Lourentzou</div>
-          <div class="venue"><span class="vname">Survey</span><span class="pill">Preprint</span><span class="vnote">Zenodo, 2026</span></div>
-          <div class="tldr">
-            A survey that frames real-time interaction as a capability of omni-modal models, connecting omni intelligence
-            (understanding, reasoning, memory) with omni interactivity (when to speak, wait, act or revise), and reviewing
-            both adapted streaming systems and model-native interactive architectures.
-          </div>
-          <div class="links"><a href="https://zenodo.org/records/23404586">Paper</a><a href="https://github.com/ShenYifanS/Awesome-Interactive-Omni">Awesome List</a></div>
-        </div>
-      </div>
-
-      <div class="pub">
-        <a class="thumb" href="https://www.sciencedirect.com/science/article/pii/S221359792600039X"><img src="images/rtfwi.jpg" alt="Overview of the RT–FWI algorithm" loading="lazy"></a>
-        <div class="body">
-          <div class="title">Radon–Full-Waveform Inversion for Suppressing Scalp Reverberation and Skull-Induced Aberration in Transcranial Photoacoustic Computed Tomography</div>
-          <div class="authors"><span class="me">Jiawen Zhang</span>, Han Yang, Jintao Ma, Bangxu Fan, Tong Shi, Xiaoyan Zheng, Songqing Xie, Zhuojun Xie, Shuai Na<sup>†</sup></div>
-          <div class="venue"><span class="vname">Photoacoustics 2026</span><span class="pill ok">Published</span></div>
-          <div class="tldr">
-            A dual-domain framework where Radon-domain masks separate scalp multiples and regularize elastic FWI,
-            improving axial resolution from 1.14 mm to 0.28 mm and SSIM from 0.42 to 0.88.
-          </div>
-          <div class="links"><a href="https://www.sciencedirect.com/science/article/pii/S221359792600039X">Paper</a></div>
-        </div>
-      </div>
-
-      <div class="pub">
-        <div class="thumb ph"><span>UMI-PAI</span></div>
-        <div class="body">
-          <div class="title">Dual-Modality US–PA Aberration Correction for Transcranial Imaging</div>
-          <div class="authors"><span class="me">Jiawen Zhang</span>, et al.</div>
-          <div class="venue"><span class="vname">IEEE TMI</span><span class="pill">Under Review</span></div>
-          <div class="tldr">
-            UMI-PAI estimates skull-induced phase distortion from the ultrasound reflection matrix and reuses it to
-            correct photoacoustic reconstruction, with up to 44% PSNR gain and no CT/MR priors.
-          </div>
-        </div>
-      </div>
-      <p style="font-size:13px;color:var(--faint);margin:12px 0 0">* Equal contribution &nbsp;&nbsp; † Corresponding author</p>
-    </section>
-
-    <section id="experience">
-      <h2>Research Experience</h2>
-
-      <div class="exp">
-        <div class="org">Rehg Lab, University of Illinois Urbana-Champaign</div>
-        <div class="date">Mar 2026 – Present</div>
-        <div class="pos">Research Intern · Advisors: <a href="https://rehg.org/">Prof. James M. Rehg</a>, <a href="https://isminoula.github.io/">Prof. Ismini Lourentzou</a> · Mentors: <a href="https://www.irohxucao.com/">Xu Cao</a>, <a href="https://houzey2.github.io/">Frank Yang</a>, <a href="https://shenyifans.github.io/">Yifan Shen</a></div>
-        <ul>
-          <li>Led the <b>Gaze World Model</b> project: frozen V-JEPA 2.1 encoder, RoPE scene–head cross-attention, 3D-RoPE temporal trunk and a latent world predictor trained with a motion-weighted latent prediction loss.</li>
-          <li>Built a human-in-the-loop annotation engine that turned frame-level labels in VideoAttentionTarget and ChildPlay into 6,204 event-level gaze shifts.</li>
-          <li>The 105M ViT-B variant beats the 1.7B PaGE ViT-H+ on every shift metric; future gaze L2 0.123 → 0.104.</li>
-        </ul>
-      </div>
-
-      <div class="exp">
-        <div class="org">National Biomedical Imaging Center, Peking University</div>
-        <div class="date">Oct 2024 – Mar 2026</div>
-        <div class="pos">Graduate Researcher · Beijing, China</div>
-        <ul>
-          <li>Formulated transcranial photoacoustic tomography as a PDE-constrained nonlinear inverse problem and developed <b>Radon–FWI</b> (8th-order staggered-grid FDTD, adjoint gradients, FISTA with restart).</li>
-          <li>Proposed <b>UMI-PAI</b>, measurement-based ultrasound–photoacoustic aberration correction validated on acrylic phantoms and murine skulls.</li>
-        </ul>
-      </div>
-
-      <h2 style="margin-top:40px">Industry Experience</h2>
-      <div class="exp">
-        <div class="org">PediaMed AI</div>
-        <div class="date">Mar 2026 – Jun 2026</div>
-        <div class="pos">Research Intern · Mentor: <a href="https://shenyifans.github.io/">Yifan Shen</a></div>
-        <ul>
-          <li>Built <b>ChildAgentEval</b>, an interactive benchmark for the cognitive age alignment of multimodal LLM agents across psychometrically grounded domains.</li>
-          <li>Proposed two-stage skill-guided distillation that turns child developmental markers into executable constraints on agent language, memory and task-solving behavior.</li>
-        </ul>
-      </div>
-
-
-      <div class="exp">
-        <div class="org">Tencent</div>
-        <div class="date">Dec 2025 – Mar 2026</div>
-        <div class="pos">Research Intern, Multimodal Large Models</div>
-        <ul>
-          <li>Formulated adversarial web risk assessment as multi-turn evidence gathering, where a multimodal agent actively queries 19 visual, structural and behavioral tools before reaching a grounded verdict, improving accuracy from 68.6% to 88.4%.</li>
-          <li>Studied how to transfer agentic reasoning from a 397B teacher to a 4B student, combining filtered trajectory SFT that upweights the student’s blind spots with on-policy distillation under token-level reverse KL (Macro-F1 33.8 → 53.5).</li>
-          <li>Explored process-level rewards for agentic RL, using GRPO with trajectory-level credit assignment to the first decisive piece of evidence, which further improved Macro-F1 to 56.5 and cut inference time by 82%.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section id="education">
-      <h2>Education</h2>
-      <div class="exp">
-        <div class="org">University of Illinois Urbana-Champaign</div>
-        <div class="date">Mar 2026 – Present</div>
-        <div class="pos">Visiting Researcher, Siebel School of Computing and Data Science</div>
-      </div>
-      <div class="exp">
-        <div class="org">Peking University</div>
-        <div class="date">Sep 2024 – Present</div>
-        <div class="pos">M.S. in Electronic Information, National Biomedical Imaging Center</div>
-      </div>
-      <div class="exp">
-        <div class="org">Lanzhou University</div>
-        <div class="date">Sep 2019 – Jun 2024</div>
-        <div class="pos">B.Eng. in Computer Science and Technology · GPA 93.36/100</div>
-      </div>
-    </section>
-
-    <section id="honors">
-      <h2>Honors &amp; Awards</h2>
-      <ul class="honors">
-        <li><span class="yr">2025</span><span><b>Peking University Social Scholarship</b> <span class="by">· Peking University</span></span></li>
-        <li><span class="yr">2023</span><span><b>National Scholarship</b> <span class="by">· Ministry of Education of China</span></span></li>
-        <li><span class="yr">2023</span><span><b>Finalist</b>, Mathematical Contest in Modeling (MCM)</span></li>
-        <li><span class="yr">2022</span><span><b>National Encouragement Scholarship</b> <span class="by">· Ministry of Education of China</span></span></li>
-        <li><span class="yr">2021</span><span><b>National Scholarship</b> <span class="by">· Ministry of Education of China</span></span></li>
-        <li><span class="yr">2021</span><span><b>Outstanding Student Model</b> <span class="by">· Lanzhou University</span></span></li>
-      </ul>
-    </section>
-
-    <section id="service">
-      <h2>Leadership</h2>
-      <ul class="honors">
-        <li><span class="yr">2024–</span><span>Organization Commissary, School of Software and Microelectronics, Peking University</span></li>
-        <li><span class="yr">2022</span><span>Deputy Class Advisor, Computer Science Cohort 2022, Lanzhou University</span></li>
-        <li><span class="yr">2021</span><span>President, Student Association Management Center, Lanzhou University</span></li>
-      </ul>
-    </section>
-
-    <section id="life">
-      <h2>Beyond Research</h2>
-      <p>
-        Outside the lab, I am a big fan of 🎬 <b>movies</b> and ✈️ <b>traveling</b>.
-        I love meeting new people on the road and in youth hostels, and many of them have become close friends.
-        So far I have traveled to more than 50 cities across China. Here are some of the places I have been:
-      </p>
-      <div id="travel-map" role="img" aria-label="Map of cities I have visited"></div>
-    </section>
   </main>
 </div>
 
-<footer>© 2026 Jiawen Zhang · Last updated Oct 2026</footer>
+<footer>© 2026 Jiawen Zhang · Last updated Dec 2026</footer>
 
 <script>
   (function () {
@@ -465,58 +275,6 @@
       root.setAttribute('data-theme', next);
       try { localStorage.setItem('theme', next); } catch (e) {}
     });
-  })();
-</script>
-<script src="data/china.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/echarts/5.5.0/echarts.min.js"></script>
-<script>
-  (function () {
-    var el = document.getElementById('travel-map');
-    if (!el || !window.echarts || !window.CHINA_GEO) return;
-    echarts.registerMap('china', window.CHINA_GEO);
-    var visited = ['北京市', '河北省', '山西省', '辽宁省', '甘肃省', '青海省', '西藏自治区', '陕西省',
-                   '重庆市', '云南省', '湖南省', '福建省', '香港特别行政区', '湖北省', '安徽省',
-                   '四川省', '广东省', '江苏省', '上海市', '山东省', '浙江省'];
-    var cities = [
-      ['Beijing', 116.41, 39.90], ['Zhangjiakou', 114.89, 40.77], ['Taiyuan', 112.55, 37.87],
-      ['Jinzhou', 121.13, 41.10], ['Dalian', 121.61, 38.91], ['Lanzhou', 103.83, 36.06],
-      ['Xining', 101.78, 36.62], ['Haixi', 97.37, 37.37], ['Lhasa', 91.17, 29.65],
-      ["Xi'an", 108.94, 34.34], ['Chongqing', 106.55, 29.56], ['Kunming', 102.72, 25.04],
-      ['Changsha', 112.94, 28.23], ['Chenzhou', 113.01, 25.77], ['Quanzhou', 118.68, 24.87],
-      ['Hong Kong', 114.17, 22.32], ['Wuhan', 114.31, 30.59], ['Hefei', 117.23, 31.82],
-      ['Chengdu', 104.07, 30.57], ['Guangzhou', 113.26, 23.13], ['Shenzhen', 114.06, 22.54],
-      ['Suzhou', 120.58, 31.30], ['Shanghai', 121.47, 31.23], ['Wuxi', 120.31, 31.49],
-      ['Nanjing', 118.80, 32.06], ['Dali', 100.23, 25.61], ['Jinan', 117.12, 36.65],
-      ['Hangzhou', 120.16, 30.27], ['Zhoushan', 122.21, 29.99], ['Jiaxing', 120.76, 30.75], ['Ningbo', 121.55, 29.87]
-    ];
-    var chart = echarts.init(el);
-    function css(v) { return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
-    function draw() {
-      var accent = css('--accent'), line = css('--line'), text = css('--text'), muted = css('--muted'), tag = css('--tag-bg');
-      chart.setOption({
-        tooltip: { trigger: 'item', formatter: function (p) { return p.seriesType === 'effectScatter' ? p.name : ''; } },
-        geo: {
-          map: 'china', roam: true, zoom: 1.55, center: [105, 33.5], scaleLimit: { min: 1, max: 6 },
-          itemStyle: { areaColor: tag, borderColor: line, borderWidth: 0.8 },
-          emphasis: { disabled: true }, select: { disabled: true }, label: { show: false },
-          regions: visited.map(function (n) {
-            return { name: n, itemStyle: { areaColor: accent, opacity: 0.45, borderColor: accent } };
-          })
-        },
-        series: [{
-          type: 'effectScatter', coordinateSystem: 'geo', symbolSize: 7,
-          rippleEffect: { scale: 3, brushType: 'stroke' },
-          itemStyle: { color: accent },
-          label: { show: true, formatter: '{b}', position: 'right', fontSize: 11, color: text },
-          labelLayout: { hideOverlap: true },
-          data: cities.map(function (c) { return { name: c[0], value: [c[1], c[2]] }; })
-        }]
-      }, true);
-    }
-    draw();
-    new MutationObserver(draw).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-    matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw);
-    addEventListener('resize', function () { chart.resize(); });
   })();
 </script>
 

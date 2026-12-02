@@ -126,6 +126,8 @@
   .pub .thumb.ph { background: linear-gradient(135deg, var(--tag-bg), var(--surface)); }
   .pub .thumb.ph span { color: var(--accent); font-family: "Roboto Slab", serif; font-size: 17px; text-align: center; padding: 0 10px; }
   .pub .title { font-family: "Roboto Slab", serif; font-size: 18px; font-weight: 600; line-height: 1.35; margin-bottom: 6px; }
+  .pub .title a { color: inherit; }
+  .pub .title a:hover { color: var(--accent); text-decoration: none; }
   .pub .venue { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-top: 8px; font-size: 14.5px; }
   .pub .vname { color: var(--text); font-weight: 500; }
   .pub .vnote { color: var(--muted); }
@@ -257,6 +259,7 @@
     <section id="news">
       <h2>News</h2>
       <ul class="news">
+        <li><time>Dec 2026</time><span><b>Gaze World Model</b> code, model weights and <a href="https://roseandworld.github.io/GazeWorldModel/">project page</a> released; the work was featured by <a href="https://www.unite.ai/a-world-model-to-predict-what-youll-look-at-next/">Unite.AI</a>.</span></li>
         <li><time>Nov 2026</time><span><b>Gaze World Model</b> preprint released on <a href="https://arxiv.org/abs/2611.31836">arXiv</a>.</span></li>
         <li><time>Oct 2026</time><span><b>Gaze World Model</b> is now under review.</span></li>
         <li><time>Oct 2026</time><span><b>ChildAgentEval</b> (co-first author) submitted to EACL 2027.</span></li>
@@ -277,17 +280,17 @@
       <h2>Publications</h2>
 
       <div class="pub">
-        <a class="thumb" href="https://arxiv.org/abs/2611.31836"><img src="images/gwm.jpg" alt="Gaze-shift detection: GWM vs. Gaze-LLE and PaGE baselines" loading="lazy"></a>
+        <a class="thumb" href="https://roseandworld.github.io/GazeWorldModel/"><img src="images/gwm.jpg" alt="Gaze-shift detection: GWM vs. Gaze-LLE and PaGE baselines" loading="lazy"></a>
         <div class="body">
-          <div class="title">Gaze World Model</div>
-          <div class="authors"><span class="me">Jiawen Zhang</span>, et al.</div>
+          <div class="title"><a href="https://roseandworld.github.io/GazeWorldModel/">Gaze World Model</a></div>
+          <div class="authors"><span class="me">Jiawen Zhang</span><sup>*</sup>, Houze Yang<sup>*</sup>, <a href="https://www.irohxucao.com/">Xu Cao</a><sup>&dagger;</sup>, <a href="https://shenyifans.github.io/">Yifan Shen</a>, Zhongyi Zhou, Steve Wong, <a href="https://isminoula.github.io/">Ismini Lourentzou</a>, Inki Kim, <a href="https://rehg.org/">James M. Rehg</a><sup>&dagger;</sup></div>
           <div class="venue"><span class="pill">Under Review</span><span class="vnote">Preprint: <a href="https://arxiv.org/abs/2611.31836">arXiv:2611.31836</a></span></div>
           <div class="tldr">
             Treats person-specific gaze in third-person video as world prediction, unifying gaze-point estimation,
             gaze-shift detection and forecasting of future gaze targets. A latent predictor on a frozen V-JEPA 2.1
             encoder lifts shift-detection AP from 78.4 to 89.7 over Gaze-LLE, PaGE, SAGE and frontier MLLMs.
           </div>
-          <div class="links"><a href="https://arxiv.org/abs/2611.31836">arXiv</a></div>
+          <div class="links"><a href="https://roseandworld.github.io/GazeWorldModel/">Project Page</a><a href="https://arxiv.org/abs/2611.31836">arXiv</a><a href="https://github.com/roseandworld/GazeWorldModel">Code</a><a href="https://huggingface.co/Cecilia1212/GazeWorldModel">Model</a><a href="https://www.unite.ai/a-world-model-to-predict-what-youll-look-at-next/">Press</a></div>
         </div>
       </div>
 
